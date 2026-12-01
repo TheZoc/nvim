@@ -1,3 +1,5 @@
+-- filetypes and root_markers come from nvim-lspconfig's defaults.
+-- This file lives in after/ so anything set here overrides those defaults.
 return {
 	cmd = {
 		-- see clangd --help-hidden
@@ -9,6 +11,4 @@ return {
 		"--completion-style=bundled",
 		"--header-insertion=iwyu",
 	},
-	root_markers = { '.clangd', 'compile_commands.json' },
-	filetypes = { "c", "cpp", "objc", "objcpp", "cuda", "proto" },
 }

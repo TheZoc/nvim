@@ -1,10 +1,8 @@
 return
 {
-    cmd = { 'pylsp' },
-    root_markers = { "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "Pipfile", ".git" },
-    filetypes = { "python" },
-
     -- Backup from old settings
+    -- Note: black, ruff, pylsp_mypy and pyls_isort are third-party pylsp plugins,
+    -- install them with :PylspInstall before enabling
     -- settings = {
     --     pylsp = {
     --         plugins = {

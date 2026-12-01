@@ -5,6 +5,9 @@ return
 
 	-- Options
 	opts = {
+		cmake_compile_commands_options = {
+			action = 'lsp',
+		},
 		cmake_dap_configuration = {
 			name = 'Launch',
 			type = 'lldb',

@@ -82,6 +82,17 @@ vim.keymap.set('n', '<leader>f', vim.diagnostic.open_float,  { desc = 'Open floa
 -- lsp
 vim.keymap.set('n', '<F12>', '<cmd>lua vim.lsp.buf.definition()<CR>')
 
+-- clangd only: toggle between source and header
+vim.api.nvim_create_autocmd('LspAttach', {
+	callback = function(args)
+		local client = vim.lsp.get_client_by_id(args.data.client_id)
+		if client and client.name == 'clangd' then
+			vim.keymap.set('n', '<A-o>', '<cmd>LspClangdSwitchSourceHeader<CR>',
+				{ buffer = args.buf, desc = 'Toggle source/header' })
+		end
+	end,
+})
+
 -- Highlighed yanked word/line/block
 vim.api.nvim_create_autocmd("TextYankPost", {
 	callback = function()
