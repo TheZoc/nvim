@@ -9,6 +9,9 @@ vim.g.maplocalleader = "\\"
 -- Enable Nerd Font for Maple Mono NF CN
 vim.g.have_nerd_font = true
 
+-- enable true color support
+vim.opt.termguicolors = true
+
 vim.opt.backspace = { 'start', 'eol', 'indent' }
 vim.opt.showcmd = true
 vim.opt.laststatus = 2
@@ -27,6 +30,12 @@ vim.opt.clipboard = 'unnamedplus'
 
 -- Don't show the mode as we configure lualine.nvim to display it
 vim.opt.showmode = false
+
+-- Enable break indent - preserve identation level when line wraps
+vim.opt.breakindent = true
+
+-- Save undo history between sessions
+vim.opt.undofile = true
 
 -- Identation config
 vim.opt.tabstop = 4
@@ -60,6 +69,9 @@ vim.opt.listchars = { tab = '» ', trail = '▫', nbsp = '␣', multispace = '·
 -- When using :%s/a/b/ substitutions, display the matching and replacement while being typed
 vim.opt.inccommand = 'split'
 
+-- set highlight on search, but clear on pressing <Esc> in normal mode
+vim.opt.hlsearch = true
+
 -- Hide search results highlighting
 vim.keymap.set('n', '<leader>h', ':nohlsearch<CR>')
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
@@ -78,6 +90,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 vim.diagnostic.config {
+	severity_sort = true,
 	signs = {
 		text = {
 			[vim.diagnostic.severity.ERROR] = " ",
