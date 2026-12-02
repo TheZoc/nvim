@@ -36,7 +36,7 @@ return
     },
 
     -- Configuration
-    config = function(self, opts)
+    config = function(_, opts)
         require('which-key').setup(opts)
         local group_mappings = {
             { "<leader>c", group = "Code" },
