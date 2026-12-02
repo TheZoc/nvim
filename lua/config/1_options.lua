@@ -17,9 +17,8 @@ vim.opt.showcmd = true
 vim.opt.laststatus = 2
 vim.opt.cursorline = true
 vim.opt.cursorlineopt = 'line'
-vim.opt.cursorline = true
 
--- Monimum amount of lines to leave before and after the cursor
+-- Minimum amount of lines to leave before and after the cursor
 vim.opt.scrolloff = 7
 
 -- Enable mouse
@@ -31,13 +30,13 @@ vim.opt.clipboard = 'unnamedplus'
 -- Don't show the mode as we configure lualine.nvim to display it
 vim.opt.showmode = false
 
--- Enable break indent - preserve identation level when line wraps
+-- Enable break indent - preserve indentation level when line wraps
 vim.opt.breakindent = true
 
 -- Save undo history between sessions
 vim.opt.undofile = true
 
--- Identation config
+-- Indentation config
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 
@@ -73,7 +72,6 @@ vim.opt.inccommand = 'split'
 vim.opt.hlsearch = true
 
 -- Hide search results highlighting
-vim.keymap.set('n', '<leader>h', ':nohlsearch<CR>', { desc = 'Hide search highlight' })
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>', { desc = 'Hide search highlight' })
 
 -- Diagnostics
@@ -97,10 +95,10 @@ vim.api.nvim_create_autocmd('LspAttach', {
 	end,
 })
 
--- Highlighed yanked word/line/block
+-- Highlight yanked word/line/block
 vim.api.nvim_create_autocmd("TextYankPost", {
 	callback = function()
-		vim.highlight.on_yank({ timeout=300 })
+		vim.hl.on_yank({ timeout=300 })
 	end,
 })
 
