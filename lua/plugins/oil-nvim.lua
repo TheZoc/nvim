@@ -14,8 +14,8 @@ return
 	opts = {},
 
 	-- Configuration
-	config = function()
-		require("oil").setup()
+	config = function(_, opts)
+		require("oil").setup(opts)
 
 		vim.keymap.set('n', '<leader>fd', "<CMD>Oil<CR>", {desc = "Open Directory"})
 		vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
