@@ -35,13 +35,11 @@ return
         },
     },
 
-    -- Init
-    init = function()
-    end,
-
     -- Configuration
     config = function(self, opts)
+        require('which-key').setup(opts)
         local group_mappings = {
+            { "<leader>d", group = "Diagnostics" },
             { "<leader>e", group = "Neovim Config" },
             { "<leader>f", group = "File Utils" },
         }

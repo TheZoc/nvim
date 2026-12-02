@@ -73,22 +73,24 @@ vim.opt.inccommand = 'split'
 vim.opt.hlsearch = true
 
 -- Hide search results highlighting
-vim.keymap.set('n', '<leader>h', ':nohlsearch<CR>')
-vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
+vim.keymap.set('n', '<leader>h', ':nohlsearch<CR>', { desc = 'Hide search highlight' })
+vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>', { desc = 'Hide search highlight' })
 
-vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic quickfix list' })
-vim.keymap.set('n', '<leader>f', vim.diagnostic.open_float,  { desc = 'Open floating diagnostic message' })
+-- Diagnostics
+vim.keymap.set('n', '<leader>dd', vim.diagnostic.open_float, { desc = 'Show diagnostic under cursor' })
+vim.keymap.set('n', '<leader>dq', vim.diagnostic.setqflist, { desc = 'All diagnostics to quickfix list' })
+vim.keymap.set('n', '<leader>dl', vim.diagnostic.setloclist, { desc = 'Buffer diagnostics to location list' })
 
 -- lsp
-vim.keymap.set('n', '<F12>', '<cmd>lua vim.lsp.buf.definition()<CR>')
+vim.keymap.set('n', '<F12>', '<cmd>lua vim.lsp.buf.definition()<CR>', { desc = 'Go to definition' })
 
 -- clangd only: toggle between source and header
 vim.api.nvim_create_autocmd('LspAttach', {
 	callback = function(args)
 		local client = vim.lsp.get_client_by_id(args.data.client_id)
 		if client and client.name == 'clangd' then
-			vim.keymap.set('n', '<A-o>', '<cmd>LspClangdSwitchSourceHeader<CR>',
-				{ buffer = args.buf, desc = 'Toggle source/header' })
+			vim.keymap.set('n', '<A-o>', '<cmd>LspClangdSwitchSourceHeader<CR>', { buffer = args.buf, desc = 'Toggle source/header' })
+			vim.keymap.set('n', '<leader>o', '<cmd>LspClangdSwitchSourceHeader<CR>', { buffer = args.buf, desc = 'Toggle source/header' })
 		end
 	end,
 })
