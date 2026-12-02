@@ -42,6 +42,7 @@ return
             { "<leader>d", group = "Debug" },
             { "<leader>e", group = "Neovim Config" },
             { "<leader>f", group = "File Utils" },
+            { "<leader>m", group = "CMake Tools" },
             { "<leader>x", group = "Diagnostics" },
         }
         require('which-key').add(group_mappings)
