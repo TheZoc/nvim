@@ -77,9 +77,9 @@ vim.keymap.set('n', '<leader>h', ':nohlsearch<CR>', { desc = 'Hide search highli
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>', { desc = 'Hide search highlight' })
 
 -- Diagnostics
-vim.keymap.set('n', '<leader>dd', vim.diagnostic.open_float, { desc = 'Show diagnostic under cursor' })
-vim.keymap.set('n', '<leader>dq', vim.diagnostic.setqflist, { desc = 'All diagnostics to quickfix list' })
-vim.keymap.set('n', '<leader>dl', vim.diagnostic.setloclist, { desc = 'Buffer diagnostics to location list' })
+vim.keymap.set('n', '<leader>xx', vim.diagnostic.open_float, { desc = 'Show diagnostic under cursor' })
+vim.keymap.set('n', '<leader>xq', vim.diagnostic.setqflist, { desc = 'All diagnostics to quickfix list' })
+vim.keymap.set('n', '<leader>xl', vim.diagnostic.setloclist, { desc = 'Buffer diagnostics to location list' })
 
 -- lsp
 vim.keymap.set('n', '<F12>', '<cmd>lua vim.lsp.buf.definition()<CR>', { desc = 'Go to definition' })

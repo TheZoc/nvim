@@ -39,9 +39,10 @@ return
     config = function(self, opts)
         require('which-key').setup(opts)
         local group_mappings = {
-            { "<leader>d", group = "Diagnostics" },
+            { "<leader>d", group = "Debug" },
             { "<leader>e", group = "Neovim Config" },
             { "<leader>f", group = "File Utils" },
+            { "<leader>x", group = "Diagnostics" },
         }
         require('which-key').add(group_mappings)
     end
