@@ -12,7 +12,7 @@ return
 	opts = {
 		ensure_installed = {
 			'clangd',
-			'cmake',
+			'neocmake',
 			'lua_ls',
 			'pylsp',
 		}
