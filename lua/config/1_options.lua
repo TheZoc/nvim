@@ -83,6 +83,8 @@ vim.keymap.set('n', '<leader>xl', vim.diagnostic.setloclist, { desc = 'Buffer di
 
 -- lsp
 vim.keymap.set('n', '<F12>', '<cmd>lua vim.lsp.buf.definition()<CR>', { desc = 'Go to definition' })
+vim.keymap.set({ 'n', 'x' }, '<leader>cf', function() vim.lsp.buf.format({ async = true }) end, { desc = 'Format buffer or selection' })
+vim.keymap.set('n', '<leader>ch', function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled()) end, { desc = 'Toggle inlay hints' })
 
 -- clangd only: toggle between source and header
 vim.api.nvim_create_autocmd('LspAttach', {
