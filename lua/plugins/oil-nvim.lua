@@ -6,7 +6,7 @@ return
 	lazy = false,
 
 	-- Dependencies
-	dependencies = { { "nvim-mini/mini.icons", opts = {} } },
+	dependencies = { "nvim-mini/mini.icons" },
 
 	-- Opts
 	---@module 'oil'

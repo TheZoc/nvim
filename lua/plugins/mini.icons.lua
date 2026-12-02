@@ -1,7 +1,7 @@
 return
 {
 	-- Plugin
-	'nvim-mini/mini.nvim',
+	'nvim-mini/mini.icons',
 	lazy = true,
 	version = false,
 
@@ -20,9 +20,4 @@ return
 			return package.loaded["nvim-web-devicons"]
 		end
 	end,
-
-	-- Configuration
-	config = function()
-		require('mini.icons').setup()
-	end
 }
