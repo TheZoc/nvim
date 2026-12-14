@@ -14,6 +14,8 @@
 # =============================================================================
 $Utils = @()
 $Utils +=, @("C:\Program Files\7-Zip", "7z.exe", "https://7-zip.org")
+$Utils +=, @("C:\Program Files\CMake\bin", "cmake.exe", "https://cmake.org/download/")
+$Utils +=, @("c:\LLVM\bin", "clang.exe", "https://github.com/llvm/llvm-project/releases/")
 $Utils +=, @("D:\Util\rg", "rg.exe", "https://github.com/BurntSushi/ripgrep")
 $Utils +=, @("D:\Util\fd", "fd.exe", "https://github.com/sharkdp/fd")
 $Utils +=, @("D:\Util\tree-sitter", "tree-sitter.exe", "https://github.com/tree-sitter/tree-sitter")
@@ -108,6 +110,7 @@ function Add-Path {
 
 # Check what user inputted paths are valid
 $ValidPaths = @()
+$InvalidPaths = @()
 ForEach($Util in $Utils)
 {
     Write-Host -NoNewLine "$($Util[1]) path is "
@@ -121,20 +124,30 @@ ForEach($Util in $Utils)
         Write-Host -ForegroundColor Red -NoNewLine "invalid"
         Write-Host -ForegroundColor DarkCyan -NoNewLine " ($($Util[0])\$($Util[1]))"
         Write-Host -ForegroundColor DarkGray " ($($Util[2]))" 
+        $InvalidPaths +=, $Util
     }
 }
 
 # If there are any invalid paths, ask if the user wants to proceed
-if ($ValidPaths.Length -ne $Utils.Length)
+if ($InvalidPaths.Length -ne 0)
 {
-    $title    = 'The path for some of the executables are invalid.'
-    $question = 'Add only the valid ones?'
-    $choices  = @('&Yes', '&No')
-    $decision = $Host.UI.PromptForChoice($title, $question, $choices, 1)
-    if ($decision -eq 1)
+    Write-Host -ForegroundColor Red "`nThe following paths are currently invalid or missing:"
+    ForEach($Invalid in $InvalidPaths)
     {
-        Write-Host -ForegroundColor Red "`nAction cancelled by the user.`n"
-        Exit
+        Write-Host -ForegroundColor DarkCyan "$($Invalid[0])\$($Invalid[1])"
+    }
+
+    if ($ValidPaths.Length -gt 0)
+    {
+        $title    = 'The path for some of the executables are invalid.'
+        $question = 'Add only the valid ones?'
+        $choices  = @('&Yes', '&No')
+        $decision = $Host.UI.PromptForChoice($title, $question, $choices, 1)
+        if ($decision -eq 1)
+        {
+            Write-Host -ForegroundColor Red "`nAction cancelled by the user.`n"
+            Exit
+        }
     }
 }
 
